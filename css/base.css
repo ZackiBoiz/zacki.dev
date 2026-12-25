@@ -1,0 +1,450 @@
+:root {
+    --bg: #f7fafd;
+    --bg-rgb: 247, 250, 253;
+    --bg-alt: #e9eef3;
+    --bg-alt-rgb: 233, 238, 243;
+    --bg-muted: #dbe3ec;
+    --bg-muted-rgb: 219, 227, 236;
+    --border: #c3cfe2;
+    --border-rgb: 195, 207, 226;
+    --text: #1a2233;
+    --text-rgb: 26, 34, 51;
+    --text-muted: #6b7a90;
+    --text-muted-rgb: 107, 122, 144;
+    --primary: #4eaddb;
+    --primary-rgb: 78, 173, 219;
+    --primary-muted: #2d85b1;
+    --primary-muted-rgb: 45, 133, 177;
+    --primary-alt: #ff007f;
+    --primary-alt-rgb: 255, 0, 127;
+    --primary-alt-muted: #c91e74;
+    --primary-alt-muted-rgb: 201, 30, 116;
+    --danger: #ea4335;
+    --danger-rgb: 234, 67, 53;
+    --warning: #fbbc04;
+    --warning-rgb: 251, 188, 4;
+    --success: #34c759;
+    --success-rgb: 52, 199, 89;
+    --info: #2081b1;
+    --info-rgb: 32, 129, 177;
+    --blurple: #5865f2;
+    --blurple-rgb: 88, 101, 242;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Normal.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Normal%20Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Medium%20Italic.ttf") format("truetype");
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20SemiBold%20Italic.ttf") format("truetype");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20Bold%20Italic.ttf") format("truetype");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("/assets/fonts/gg%20sans%20ExtraBold%20Italic.ttf") format("truetype");
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+html {
+    font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 17px;
+    }
+}
+
+@media (min-width: 1024px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 1440px) {
+    html {
+        font-size: 19px;
+    }
+}
+
+[data-theme="dark"] {
+    --bg: #181b22;
+    --bg-rgb: 24, 27, 34;
+    --bg-alt: #232735;
+    --bg-alt-rgb: 35, 39, 53;
+    --bg-muted: #2c3142;
+    --bg-muted-rgb: 44, 49, 66;
+    --border: #353b4d;
+    --border-rgb: 53, 59, 77;
+    --text: #f7fafd;
+    --text-rgb: 247, 250, 253;
+    --text-muted: #aeb7c7;
+    --text-muted-rgb: 174, 183, 199;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    user-select: none;
+    transition: background 0.2s, color 0.2s;
+
+    scrollbar-width: none;
+
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+html {
+    min-height: 100%;
+    min-width: 100%;
+    width: 100%;
+    position: relative;
+}
+
+body {
+    min-height: 100%;
+    width: 100%;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+.container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+header,
+footer {
+    background: var(--bg-alt);
+    color: var(--text);
+    box-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.06);
+    padding: 0.75rem 0;
+    z-index: 100;
+}
+
+header {
+    border-radius: 0 0 0.75rem 0.75rem;
+    border-top: none;
+    border-bottom: 0.1rem solid var(--border);
+    background: rgba(var(--bg-alt-rgb), 0.85);
+    backdrop-filter: blur(0.25rem);
+    -webkit-backdrop-filter: blur(0.25rem);
+    position: sticky;
+    top: 0;
+}
+
+footer {
+    border-radius: 0.75rem 0.75rem 0 0;
+    border-top: 0.1rem solid var(--border);
+    border-bottom: none;
+    margin-top: auto;
+    text-align: center;
+    font-size: 1rem;
+    box-shadow: 0 0.1rem 0.25rem rgba(0, 0, 0, 0.06);
+    padding: 0.5rem 0;
+    position: static;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    gap: 0.35rem;
+    font-weight: bold;
+    background: linear-gradient(270deg, var(--primary), var(--primary-alt), var(--primary));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: logo-gradient-scroll 4s linear infinite;
+}
+
+@keyframes logo-gradient-scroll {
+    0% {
+        background-position: 200% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.35rem;
+    transition: background 0.2s, color 0.2s;
+    font-size: 0.85rem;
+}
+
+.navbar a:hover {
+    background: var(--primary);
+}
+
+.theme-toggle {
+    background: var(--bg-alt);
+    border: none;
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 0.25rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    margin-left: auto;
+    flex-shrink: 0;
+    box-shadow: 0.05rem 0.2rem 0.35rem rgba(0, 0, 0, 0.15)
+}
+
+.theme-toggle i {
+    font-size: 1.25rem;
+}
+
+.theme-toggle i.fa-moon {
+    color: var(--info);
+}
+
+.theme-toggle i.fa-sun {
+    color: var(--warning);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-muted);
+    outline: none;
+}
+
+main {
+    max-width: 90rem;
+    margin: 1.75rem auto;
+    padding: 0 1.25rem;
+    flex: 1 0 auto;
+}
+
+a.link,
+a.link:visited {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: none;
+    transition: color 0.2s, border 0.2s;
+}
+
+a.link:hover {
+    color: var(--primary-alt);
+    border-bottom: 0.1rem solid var(--primary-alt);
+}
+
+.icons {
+    margin: 0.75rem 0 0.75rem 0;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icons i {
+    color: var(--text);
+    font-size: 1.35rem;
+    transition: color 0.2s;
+}
+
+.icons i:hover {
+    color: var(--primary-alt);
+    cursor: pointer;
+}
+
+.alias {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--primary-alt);
+}
+
+.success {
+    color: var(--success);
+}
+
+.warning {
+    color: var(--warning);
+}
+
+.danger {
+    color: var(--danger);
+}
+
+.info {
+    color: var(--info);
+}
+
+.blurple {
+    color: var(--blurple);
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.card {
+    background: var(--bg-alt);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.10);
+    padding: 1.75rem 2.15rem;
+    margin-bottom: 1.25rem;
+    color: var(--text);
+    font-size: 1rem;
+    border: 0.1rem solid var(--border);
+    transition: box-shadow 0.2s, transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.14);
+}
+
+.scale {
+    transition: transform 0.2s;
+}
+
+.scale:hover {
+    transform: scale(1.02);
+}
+
+.email-captcha-wrapper {
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+}
+
+.email-captcha-img {
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 100%;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+@media (max-width:480px) {
+    .email-captcha-img {
+        max-width: 240px;
+    }
+
+    .email-obf {
+        font-size: 13px;
+    }
+}
+
+/* https://codepen.io/learyjk/pen/oNKQpYW */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes border-spin {
+    to {
+        --angle: 360deg;
+    }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Polygram Generator</title>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div id="input">
+        <label for="vertices">
+            Vertices
+            <input type="number" id="vertices" name="vertices" min="3" value="5" />
+        </label>
+        <label for="step">
+            Step
+            <input type="number" id="step" name="step" min="1" value="2" />
+        </label>
+        <label for="radius">
+            Radius
+            <input type="number" id="radius" name="radius" min="10" value="150" />
+        </label>
+    </div>
+
+    <script src="./script.js" defer></script>
+</body>
+
+</html>
